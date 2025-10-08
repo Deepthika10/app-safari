@@ -1,0 +1,208 @@
+/* Custom styles for City Safari */
+.App {
+  text-align: left;
+  position: relative;
+  min-height: 100vh;
+}
+
+.font-inter {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Floating background images */
+.App::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  background-image: 
+    url('https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=300&h=200&fit=crop&crop=center&auto=format&q=60'),
+    url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=250&h=180&fit=crop&crop=center&auto=format&q=60'),
+    url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=280&h=190&fit=crop&crop=center&auto=format&q=60'),
+    url('https://images.unsplash.com/photo-1582562124811-c09040d0a901?w=320&h=220&fit=crop&crop=center&auto=format&q=60');
+  background-size: 300px 200px, 250px 180px, 280px 190px, 320px 220px;
+  background-position: 
+    -150px 10vh,
+    85vw 25vh,
+    -100px 70vh,
+    90vw 85vh;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+  animation: cityFloat 25s ease-in-out infinite;
+}
+
+.App::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-image: 
+    url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=200&h=150&fit=crop&crop=center&auto=format&q=60'),
+    url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=180&h=120&fit=crop&crop=center&auto=format&q=60'),
+    url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=220&h=160&fit=crop&crop=center&auto=format&q=60');
+  background-size: 200px 150px, 180px 120px, 220px 160px;
+  background-position: 
+    60vw 15vh,
+    15vw 60vh,
+    70vw 70vh;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  animation: travelFloat 30s ease-in-out infinite reverse;
+}
+
+@keyframes cityFloat {
+  0%, 100% {
+    background-position: 
+      -150px 10vh,
+      85vw 25vh,
+      -100px 70vh,
+      90vw 85vh;
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    background-position: 
+      -120px 12vh,
+      80vw 28vh,
+      -80px 68vh,
+      85vw 82vh;
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+  50% {
+    background-position: 
+      -100px 15vh,
+      75vw 30vh,
+      -60px 65vh,
+      80vw 80vh;
+    transform: translateY(-5px) rotate(0deg);
+  }
+  75% {
+    background-position: 
+      -130px 13vh,
+      78vw 27vh,
+      -70px 67vh,
+      83vw 83vh;
+    transform: translateY(-15px) rotate(-0.5deg);
+  }
+}
+
+@keyframes travelFloat {
+  0%, 100% {
+    background-position: 
+      60vw 15vh,
+      15vw 60vh,
+      70vw 70vh;
+    transform: translateX(0px);
+  }
+  33% {
+    background-position: 
+      65vw 18vh,
+      20vw 65vh,
+      75vw 73vh;
+    transform: translateX(20px);
+  }
+  66% {
+    background-position: 
+      62vw 20vh,
+      18vw 62vh,
+      72vw 68vh;
+    transform: translateX(-10px);
+  }
+}
+
+/* Enhanced background overlay for better readability */
+.App > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle animated gradient overlay */
+.page-container {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(1px);
+  border-radius: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Add subtle animations to main sections */
+.hero-section, .main-content {
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative floating elements */
+.hero-section::before {
+  content: '✈️';
+  position: absolute;
+  font-size: 3rem;
+  top: 20%;
+  right: 10%;
+  opacity: 0.2;
+  animation: floatIcon 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.hero-section::after {
+  content: '🏙️';
+  position: absolute;
+  font-size: 4rem;
+  bottom: 20%;
+  left: 8%;
+  opacity: 0.15;
+  animation: floatIcon 8s ease-in-out infinite reverse;
+  z-index: 1;
+}
+
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Enhanced card hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Animated background patterns */
+.bg-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  background-size: 100px 100px;
+  animation: patternMove 20s linear infinite;
+}
+
+@keyframes patternMove {
+  0% {
+    background-position: 0 0, 50px 50px;
+  }
+  100% {
+    background-position: 100px 100px, 150px 150px;
+  }
+}
